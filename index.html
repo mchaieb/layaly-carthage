@@ -1,382 +1,107 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Layaly Carthage</title>
-  <link rel="icon" href="favicon_io/favicon.ico" type="image/x-icon" />
-  <link rel="apple-touch-icon" href="favicon_io/apple-touch-icon.png" />
-  <link rel="manifest" href="favicon_io/site.webmanifest" />
-  <style>
-    body {
-      margin: 0;
-      padding: 0;
-      font-family: sans-serif;
-      background-color: #e8f0fe;
-      color: #222;
-    }
-
-    header {
-      background: linear-gradient(90deg, #3b7a1f, #6ca447);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      color: white;
-      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
-      position: relative;
-    }
-
-    .logo {
-      width: 100px;
-      height: auto;
-      margin-bottom: 10px;
-    }
-
-    .company-name {
-      font-size: 22px;
-      font-weight: bold;
-      margin: 4px 0;
-    }
-
-    .tagline {
-      font-size: 15px;
-      font-weight: 500;
-    }
-
-    .subtagline {
-      font-size: 14px;
-      margin-bottom: 5px;
-    }
-
-    .trn {
-      font-size: 13px;
-      opacity: 0.8;
-    }
-
-    .foodwatch-badge {
-      position: absolute;
-      right: 20px;
-      top: 20px;
-      width: 80px;
-      height: auto;
-      text-align: center;
-    }
-
-    .foodwatch-badge img {
-      width: 80px;
-      height: 80px;
-      border-radius: 50%;
-      display: block;
-    }
-
-    .foodwatch-badge div {
-      font-size: 9px;
-      color: #fff;
-      margin-top: 4px;
-      line-height: 1.2;
-    }
-
-    nav {
-      background: #3b7a1f;
-      padding: 10px 0;
-      text-align: center;
-    }
-
-    nav a {
-      color: white;
-      margin: 0 15px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 14px;
-    }
-
-    nav a:hover {
-      color: #c7e2a3;
-    }
-
-    .hero {
-      position: relative;
-      height: 80vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      background-color: #4caf50;
-      color: white;
-      overflow: hidden;
-    }
-
-    .hero img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.5;
-      z-index: 0;
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 1;
-      padding: 0 20px;
-      max-width: 800px;
-    }
-
-    .hero-content h2 {
-  font-size: 2.rem;
-  margin-bottom: 20px;
-  color: white;
-}
-
-    }
-
-    .hero-content p {
-      font-size: 12pt;
-      font-family: 'Century Gothic', sans-serif;
-      font-weight: bold;
-      color: #294B58;
-      margin-bottom: 30px;
-      line-height: 1.4;
-    }
-
-    .btn-browse {
-      background-color: #2d5d16;
-      color: white;
-      padding: 12px 30px;
-      font-weight: bold;
-      font-size: 1rem;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-      text-decoration: none;
-    }
-
-    .btn-browse:hover {
-      background-color: #244812;
-    }
-
-    section {
-      padding: 50px 20px;
-      max-width: 900px;
-      margin: 0 auto;
-      background: white;
-      margin-bottom: 30px;
-      border-radius: 8px;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
-      color: #444;
-      font-size: 16px;
-      line-height: 1.6;
-    }
-
-    section h2,
-    section h3 {
-      color: #3b7a1f;
-      margin-bottom: 20px;
-      font-weight: bold;
-    }
-
-    ul {
-      list-style-type: disc;
-      padding-left: 20px;
-      color: #555;
-      margin-bottom: 20px;
-    }
-
-    ul li {
-      margin-bottom: 8px;
-      font-size: 15px;
-    }
-
-    .two-column {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 30px;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .two-column img {
-      max-width: 400px;
-      width: 100%;
-      border-radius: 8px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-    }
-
-    .two-column .text {
-      max-width: 400px;
-    }
-
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 20px;
-    }
-
-    .products-grid img {
-      width: 100%;
-      height: 200px;
-      object-fit: cover;
-      border-radius: 8px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-    }
-
-    .contact {
-      background: #3b7a1f;
-      color: white;
-      text-align: center;
-      padding: 40px 20px;
-      border-radius: 8px;
-    }
-
-    .contact p,
-    .contact a {
-      color: white;
-      margin: 6px 0;
-      font-size: 16px;
-    }
-
-    .contact a {
-      display: inline-block;
-      margin-top: 20px;
-      background: white;
-      color: #3b7a1f;
-      padding: 12px 30px;
-      font-weight: bold;
-      font-size: 1rem;
-      border-radius: 6px;
-      text-decoration: none;
-    }
-
-    .contact a:hover {
-      background: #c7e2a3;
-    }
-
-    .whatsapp-button {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      z-index: 1000;
-      background-color: #25D366;
-      padding: 10px;
-      border-radius: 50%;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-    }
-
-    .whatsapp-button img {
-      width: 60px;
-      height: 60px;
-    }
-
-    footer {
-      background: #3b7a1f;
-      color: white;
-      text-align: center;
-      padding: 20px;
-      font-size: 14px;
-      margin-top: 40px;
-      border-radius: 0 0 8px 8px;
-    }
-
-    @media (max-width: 768px) {
-      .two-column {
-        flex-direction: column;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layaly Carthage | Fresh Produce for Dubai Horeca</title>
+<meta name="description" content="Layaly Carthage supplies wholesale fruit and vegetables to restaurants, hotels, cafés, cafeterias and caterers across Dubai.">
+<meta name="theme-color" content="#102a21">
+<link rel="icon" href="layaly-assets/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="layaly-assets/site.css">
 </head>
 <body>
-  <header>
-    <img src="https://i.postimg.cc/vBs01SnL/Screenshot-2025-07-19-180007.png" alt="Layaly Carthage" class="logo" />
-    <p class="company-name">LAYALY CARTHAGE FOODSTUFF LLC</p>
-    <p class="tagline">Trusted Fresh Produce Partner Since 2019</p>
-    <p class="subtagline">Serving prestigious Dubai Horeca clients with reliability</p>
-    <p class="trn">TRN 100613721800003</p>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+<symbol id="external" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+<symbol id="truck" viewBox="0 0 24 24"><path d="M3 6h12v11H3zm12 4h3l3 3v4h-6"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="leaf" viewBox="0 0 24 24"><path d="M5 16C2 9 10 5 20 4c-1 9-4 16-12 15m-4 1c3-4 6-7 11-10"/></symbol>
+<symbol id="cold" viewBox="0 0 24 24"><path d="M12 3v18m-8-5 16-8M4 8l16 8M9 4l3 3 3-3M9 20l3-3 3 3m-11-9 3-1-1-3m14 6-3 1 1 3M4 13l3 1-1 3m14-6-3-1 1-3"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+<symbol id="whatsapp" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.5 14.2c-.3-.15-1.68-.83-1.93-.93-.25-.09-.44-.14-.63.15-.19.28-.73.92-.9 1.11-.16.19-.32.21-.61.07-.28-.14-1.19-.44-2.26-1.4-.84-.75-1.4-1.68-1.57-1.97-.16-.28-.02-.44.12-.58.13-.13.29-.33.43-.5.14-.16.19-.28.28-.47.1-.19.05-.35-.02-.5-.07-.14-.64-1.54-.88-2.11-.23-.56-.46-.48-.63-.49l-.54-.01c-.19 0-.5.07-.76.35-.26.29-.99.97-.99 2.37s1.02 2.75 1.16 2.94c.14.19 2 3.05 4.85 4.28.68.29 1.21.46 1.62.59.68.21 1.3.18 1.79.11.55-.08 1.68-.69 1.92-1.35.24-.66.24-1.22.17-1.35-.07-.12-.26-.19-.54-.33ZM12.05 21.8a9.77 9.77 0 0 1-4.98-1.36L2 21.77l1.36-4.95a9.75 9.75 0 1 1 8.69 4.98Zm0-1.65a8.1 8.1 0 1 0-6.9-3.86l.19.31-.8 2.86 2.94-.77.29.17a8.07 8.07 0 0 0 4.28 1.29Z"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="utility"><div class="wrap utility__inner"><span><span class="dot"></span>Dubai, United Arab Emirates</span><span>Wholesale &amp; Foodservice</span><a href="tel:+971502507307">+971 50 250 7307</a></div></div>
+<header class="header">
+<div class="wrap header__inner">
+<a class="brand" href="#home" aria-label="Layaly Carthage home"><img src="layaly-assets/logo.webp" width="45" height="45" alt=""><span><strong>Layaly Carthage</strong><small>FOODSTUFF LLC</small></span></a>
+<button class="menu" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<nav id="site-nav" aria-label="Main navigation"><a href="#about">About</a><a href="#range">Our range</a><a href="#horeca">Who we serve</a><a href="Foodservice-catalogue.pdf" target="_blank" rel="noopener">Catalogue <svg class="icon" aria-hidden="true"><use href="#external"/></svg><span class="sr-only"> (PDF, opens in new tab)</span></a></nav>
+<a class="btn btn--forest nav-quote" href="#contact">Request a quote <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+</div>
+</header>
+<main id="main">
+<section class="hero" id="home" aria-labelledby="main-title">
+<div class="hero__body"><div class="hero__copy">
+<p class="eyebrow eyebrow--gold">DUBAI WHOLESALE &amp; HORECA SUPPLY</p>
+<h1 id="main-title">Fresh produce.<br><em>For professional kitchens.</em></h1>
+<p class="hero__desc">Wholesale fruit and vegetables for Dubai's restaurants, hotels, cafés, cafeterias and caterers.</p>
+<div class="actions"><a class="btn btn--gold" href="#contact">Request a quote <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a><a class="textlink textlink--light" href="#range">Explore our range <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+<p class="hero__note">Trusted fresh produce partner since 2019</p>
+</div></div>
+<div class="hero__visual"><img src="layaly-assets/hero.webp" srcset="layaly-assets/hero-small.webp 640w, layaly-assets/hero.webp 1040w" sizes="(max-width: 720px) 100vw, 50vw" width="1040" height="1000" fetchpriority="high" alt="Close-up of fresh peppers, onions, cauliflower and greens"><span class="hero__tag"><span class="dot"></span> FRESH PRODUCE · DUBAI</span></div>
+</section>
+<section class="proof" aria-label="Our service at a glance"><div class="wrap proof__grid">
+<div class="proof__item"><svg class="icon" aria-hidden="true"><use href="#truck"/></svg><div><h2>Daily delivery</h2><p>Ask about same-day delivery</p></div></div>
+<div class="proof__item"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg><div><h2>Early-morning delivery</h2><p>Ask about delivery windows</p></div></div>
+<div class="proof__item"><svg class="icon" aria-hidden="true"><use href="#leaf"/></svg><div><h2>Direct farm sourcing</h2><p>From trusted growers</p></div></div>
+<div class="proof__item"><svg class="icon" aria-hidden="true"><use href="#cold"/></svg><div><h2>Cold chain logistics</h2><p>Temperature-controlled handling</p></div></div>
+</div></section>
+<section class="about wrap section" id="about" aria-labelledby="about-title">
+<div class="about__visual"><img src="layaly-assets/market.webp" width="880" height="690" loading="lazy" alt="Squash, peppers and other fresh vegetables at a produce stall"><span class="about__stamp"><strong>2019</strong><small>SUPPLYING HORECA SINCE</small></span></div>
+<div class="about__copy"><p class="eyebrow">01 / ABOUT LAYALY</p><h2 id="about-title">From Dubai's wholesale market<br class="wide-only"> <em>to your kitchen.</em></h2><p>Based at Dubai's Central Fruits and Vegetables Market, Layaly Carthage Foodstuff LLC has supplied Horeca businesses since 2019. We source directly from trusted farms and use cold chain logistics to help keep produce fresh in transit.</p><p>Whether you buy in bulk or need regular deliveries, ask us about available produce, wholesale pricing and delivery windows.</p><a class="textlink" href="#contact">Talk to our team <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+</section>
+<section class="range section" id="range" aria-labelledby="range-title"><div class="wrap">
+<div class="section-head"><div><p class="eyebrow">02 / THE WHOLESALE RANGE</p><h2 id="range-title">What we <em>supply.</em></h2><p>Browse a selection of fresh produce for professional kitchens. Ask about current availability and wholesale quantities.</p></div><a class="textlink catalogue" href="Foodservice-catalogue.pdf" target="_blank" rel="noopener">View foodservice catalogue <svg class="icon" aria-hidden="true"><use href="#external"/></svg><span class="sr-only"> (PDF, opens in new tab)</span></a></div>
+<nav class="range-nav" aria-label="Browse our range"><a href="#range-fruit">Fruit <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a><a href="#range-veg">Vegetables <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a><a href="#range-grocery">Grocery enquiries <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></nav>
+<section class="range-group" id="range-fruit" aria-labelledby="range-fruit-title"><div class="range-group__head"><h3 id="range-fruit-title">Fresh fruit</h3><p>For buffets, juice bars, pastry and more.</p></div><ul class="range-grid">
+<li class="range-item"><img src="layaly-assets/item-oranges.webp" width="520" height="388" loading="lazy" alt=""><div class="range-item__body"><h4>Oranges</h4><a class="range-item__action" href="mailto:info@layaly-carthage.com?subject=Wholesale%20enquiry%3A%20Oranges" aria-label="Enquire by email about oranges">Enquire <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div></li>
+<li class="range-item"><img src="layaly-assets/item-limes.webp" width="520" height="388" loading="lazy" alt=""><div class="range-item__body"><h4>Limes</h4><a class="range-item__action" href="mailto:info@layaly-carthage.com?subject=Wholesale%20enquiry%3A%20Limes" aria-label="Enquire by email about limes">Enquire <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div></li>
+<li class="range-item"><img src="layaly-assets/item-strawberries.webp" width="520" height="388" loading="lazy" alt=""><div class="range-item__body"><h4>Strawberries</h4><a class="range-item__action" href="mailto:info@layaly-carthage.com?subject=Wholesale%20enquiry%3A%20Strawberries" aria-label="Enquire by email about strawberries">Enquire <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div></li>
+<li class="range-item"><img src="layaly-assets/item-blueberries.webp" width="520" height="388" loading="lazy" alt=""><div class="range-item__body"><h4>Blueberries</h4><a class="range-item__action" href="mailto:info@layaly-carthage.com?subject=Wholesale%20enquiry%3A%20Blueberries" aria-label="Enquire by email about blueberries">Enquire <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div></li>
+<li class="range-item"><img src="layaly-assets/item-mangoes.webp" width="520" height="388" loading="lazy" alt=""><div class="range-item__body"><h4>Mangoes</h4><a class="range-item__action" href="mailto:info@layaly-carthage.com?subject=Wholesale%20enquiry%3A%20Mangoes" aria-label="Enquire by email about mangoes">Enquire <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div></li>
+<li class="range-item"><img src="layaly-assets/item-apples.webp" width="520" height="388" loading="lazy" alt=""><div class="range-item__body"><h4>Apples</h4><a class="range-item__action" href="mailto:info@layaly-carthage.com?subject=Wholesale%20enquiry%3A%20Apples" aria-label="Enquire by email about apples">Enquire <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div></li>
+<li class="range-item"><img src="layaly-assets/item-grapes.webp" width="520" height="388" loading="lazy" alt=""><div class="range-item__body"><h4>Grapes</h4><a class="range-item__action" href="mailto:info@layaly-carthage.com?subject=Wholesale%20enquiry%3A%20Grapes" aria-label="Enquire by email about grapes">Enquire <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div></li>
+<li class="range-item"><img src="layaly-assets/item-avocados.webp" width="520" height="388" loading="lazy" alt=""><div class="range-item__body"><h4>Avocados</h4><a class="range-item__action" href="mailto:info@layaly-carthage.com?subject=Wholesale%20enquiry%3A%20Avocados" aria-label="Enquire by email about avocados">Enquire <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div></li>
+</ul></section>
 
-    <div class="foodwatch-badge">
-      <a href="https://ibb.co/SwWChqNW" target="_blank">
-        <img src="https://i.ibb.co/HT18Wm71/hq720.jpg" alt="Foodwatch Certified" />
-      </a>
-      <div>FOODWATCH<br />Registration  Dubai Municipality</div>
-    </div>
-  </header>
-
-  <nav>
-    <a href="#hero">Home</a>
-    <a href="#welcome">Welcome</a>
-    <a href="#about">About Us</a>
-    <a href="Foodservice-catalogue.pdf" target="_blank" rel="noopener noreferrer">Catalogue</a>
-    <a href="#contact">Contact</a>
-  </nav>
-
-  <section id="hero" class="hero">
-    <img src="https://i.ibb.co/Qjb4rJdB/485085582-1111522120778815-7918135131919778070-n.jpg" alt="Hero Background" />
-    <div class="hero-content">
-      <h2>Fresh Produce Delivered Daily</h2>
-      <p>.</p>
-      
-    </div>
-  </section>
-
-  <section id="welcome">
-    <h2>Welcome to Layaly Carthage</h2>
-    <p>Premium fruits and vegetables. Wholesale and Horeca distribution in the UAE. Quality, reliability, freshness.</p>
-    <p>We source directly from trusted farms and deliver with a commitment to excellence. Our dedicated team ensures timely supply to meet your business needs.</p>
-  </section>
-
-  <section id="about" class="two-column">
-    <img src="https://i.postimg.cc/1R0Jxxtr/delivery.jpg" alt="Delivery Service" />
-    <div class="text">
-      <h3>About Us</h3>
-      <p>Layaly Carthage is a trusted UAE distributor of fresh fruits and vegetables, serving professionals and the Horeca sector. We offer:</p>
-      <ul>
-        <li>Direct farm sourcing</li>
-        <li>Cold chain logistics</li>
-        <li>Same-day delivery</li>
-        <li>Bulk pricing</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="two-column" style="flex-direction: row-reverse;">
-    <div class="text">
-      <h3>Serving the Horeca Sector</h3>
-      <p>Bulk, fresh, and fast. Trusted by restaurants, hotels, and kitchens across the UAE.</p>
-      <p>Fresh Produce Delivered Daily<br />Wholesale and Horeca fresh fruits & vegetables across the UAE.</p>
-    </div>
-    <img src="https://i.postimg.cc/JzfFQN0T/images-1.png" alt="Horeca Supply" />
-  </section>
-
-  <section id="products">
-    <h3>Top Products</h3>
-    <p>Freshness you can taste. Quality you can count on.</p>
-    <div class="products-grid">
-      <img src="https://i.ibb.co/4RPSKjg5/images-1.jpg" alt="Product 1" />
-      <img src="https://i.ibb.co/kscspNc5/Is-Fresh-Produce-Safe-to-Eat-Small-compressor.jpg" alt="Product 2" />
-      <img src="https://i.ibb.co/6cY8Mj03/images-1.jpg" alt="Product 3" />
-    </div>
-  </section>
-
-  <section id="contact" class="contact">
-    <h3>Contact Us</h3>
-    <p>Layaly Carthage Foodstuff LLC</p>
-    <p>Shop No-69, Wholesale Building No-2, Central Fruits and Vegetables Market Dubai</p>
-    <p>Phone: +971 52 394 4145</p>
-    <p>Email: info@layaly-carthage.com</p>
-    <a href="mailto:info@layaly-carthage.com">Email Us</a>
-    <p>
-      <a href="https://www.facebook.com/photo/?fbid=980998050497890&set=a.980999413831087" target="_blank" style="color: blue; text-decoration: underline;">Facebook</a>
-    </p>
-  </section>
-
-  <a href="https://wa.me/971563078375" target="_blank" class="whatsapp-button">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" />
-  </a>
-
-  <footer>
-    &copy; 2024 Layaly Carthage Foodstuff LLC. All rights reserved.
-  </footer>
+<section class="range-group" id="range-veg" aria-labelledby="range-veg-title"><div class="range-group__head"><h3 id="range-veg-title">Fresh vegetables</h3><p>For daily prep and seasonal menus.</p></div><ul class="range-grid">
+<li class="range-item"><img src="layaly-assets/item-tomatoes.webp" width="520" height="388" loading="lazy" alt=""><div class="range-item__body"><h4>Tomatoes</h4><a class="range-item__action" href="mailto:info@layaly-carthage.com?subject=Wholesale%20enquiry%3A%20Tomatoes" aria-label="Enquire by email about tomatoes">Enquire <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div></li>
+<li class="range-item"><img src="layaly-assets/item-lettuce.webp" width="520" height="388" loading="lazy" alt=""><div class="range-item__body"><h4>Lettuce</h4><a class="range-item__action" href="mailto:info@layaly-carthage.com?subject=Wholesale%20enquiry%3A%20Lettuce" aria-label="Enquire by email about lettuce">Enquire <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div></li>
+<li class="range-item"><img src="layaly-assets/item-carrots.webp" width="520" height="388" loading="lazy" alt=""><div class="range-item__body"><h4>Carrots</h4><a class="range-item__action" href="mailto:info@layaly-carthage.com?subject=Wholesale%20enquiry%3A%20Carrots" aria-label="Enquire by email about carrots">Enquire <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div></li>
+<li class="range-item"><img src="layaly-assets/item-mushrooms.webp" width="520" height="388" loading="lazy" alt=""><div class="range-item__body"><h4>Mushrooms</h4><a class="range-item__action" href="mailto:info@layaly-carthage.com?subject=Wholesale%20enquiry%3A%20Mushrooms" aria-label="Enquire by email about mushrooms">Enquire <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div></li>
+<li class="range-item"><img src="layaly-assets/item-asparagus.webp" width="520" height="388" loading="lazy" alt=""><div class="range-item__body"><h4>Asparagus</h4><a class="range-item__action" href="mailto:info@layaly-carthage.com?subject=Wholesale%20enquiry%3A%20Asparagus" aria-label="Enquire by email about asparagus">Enquire <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div></li>
+<li class="range-item"><img src="layaly-assets/item-beetroot.webp" width="520" height="388" loading="lazy" alt=""><div class="range-item__body"><h4>Beetroot</h4><a class="range-item__action" href="mailto:info@layaly-carthage.com?subject=Wholesale%20enquiry%3A%20Beetroot" aria-label="Enquire by email about beetroot">Enquire <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div></li>
+<li class="range-item"><img src="layaly-assets/item-broccoli.webp" width="520" height="388" loading="lazy" alt=""><div class="range-item__body"><h4>Broccoli</h4><a class="range-item__action" href="mailto:info@layaly-carthage.com?subject=Wholesale%20enquiry%3A%20Broccoli" aria-label="Enquire by email about broccoli">Enquire <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div></li>
+<li class="range-item"><img src="layaly-assets/item-peppers.webp" width="520" height="388" loading="lazy" alt=""><div class="range-item__body"><h4>Bell peppers</h4><a class="range-item__action" href="mailto:info@layaly-carthage.com?subject=Wholesale%20enquiry%3A%20Bell%20peppers" aria-label="Enquire by email about bell peppers">Enquire <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div></li>
+</ul></section>
+<section id="range-grocery" class="range-grocery" aria-labelledby="range-grocery-title"><img src="layaly-assets/grocery.webp" width="720" height="490" loading="lazy" alt=""><div class="range-grocery__copy"><p class="eyebrow">PANTRY</p><h3 id="range-grocery-title">Grocery enquiries</h3><p>Need pantry items with your produce order? Ask about current availability.</p></div><a class="btn btn--forest" href="mailto:info@layaly-carthage.com?subject=Wholesale%20grocery%20enquiry" aria-label="Enquire by email about grocery availability">Enquire <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></section>
+</div></section>
+<section class="sectors" id="horeca" aria-labelledby="horeca-title"><div class="wrap sectors__grid">
+<div class="sectors__copy"><p class="eyebrow eyebrow--gold">03 / WHO WE SERVE</p><h2 id="horeca-title">Built for <em>Horeca.</em></h2><p>For kitchens that buy in volume and plan around service. Tell us what you use and when you need it.</p>
+<ul class="sector-list"><li><span>01</span> Restaurants</li><li><span>02</span> Hotels</li><li><span>03</span> Cafés</li><li><span>04</span> Cafeterias</li><li><span>05</span> Catering teams</li></ul></div>
+<div class="sectors__visual"><img src="layaly-assets/kitchen.webp" width="910" height="930" loading="lazy" alt="Chefs preparing dishes in a commercial kitchen"></div>
+</div></section>
+<section class="how wrap section" aria-labelledby="how-title"><p class="eyebrow">04 / HOW SUPPLY WORKS</p><h2 id="how-title">From enquiry <em>to delivery.</em></h2>
+<ol class="steps"><li><span>01</span><h3>Share your list</h3><p>Send the items, quantities and delivery area for your kitchen.</p></li><li><span>02</span><h3>Get a quote</h3><p>We'll confirm availability, wholesale pricing and delivery options.</p></li><li><span>03</span><h3>Agree a schedule</h3><p>Confirm your order and arrange a delivery window with our team.</p></li></ol>
+</section>
+</main>
+<footer class="footer" id="contact">
+<div class="wrap"><div class="footer__main"><div><p class="eyebrow eyebrow--gold">05 / WHOLESALE ENQUIRIES</p><h2>Let's talk about<br><em>your supply.</em></h2><p>Send your produce list for a wholesale quote.</p><div class="actions"><a class="btn btn--gold" href="mailto:info@layaly-carthage.com?subject=Wholesale%20quote%20request">Email for a quote <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a><a class="textlink textlink--light" href="https://wa.me/971502507307" target="_blank" rel="noopener">WhatsApp <svg class="icon" aria-hidden="true"><use href="#external"/></svg><span class="sr-only"> (opens in new tab)</span></a></div></div>
+<div class="footer__details"><div class="footer__brand"><img src="layaly-assets/logo.webp" width="50" height="50" alt="" loading="lazy"><h3>Layaly Carthage Foodstuff LLC</h3></div>
+<div class="footer__locations">
+<div><h4>Market</h4><address>Shop No. 69, Wholesale Building No. 2<br>Central Fruits and Vegetables Market<br>Dubai, United Arab Emirates</address></div>
+<div><h4>Office</h4><address>S1-216, Property Investment Office 4 - S1<br>Dubai Investment Park First<br>Dubai, United Arab Emirates</address><p class="footer__office-phone"><span>Office phone</span> <a href="tel:+97142297865">+971 4 229 7865</a></p></div>
+</div>
+<div class="footer__channels"><p><span>Mobile / WhatsApp</span> <a href="tel:+971502507307">+971 50 250 7307</a></p><p><span>Email</span> <a href="mailto:info@layaly-carthage.com">info@layaly-carthage.com</a></p></div>
+<a class="facebook textlink textlink--light" href="https://www.facebook.com/photo/?fbid=980998050497890&amp;set=a.980999413831087" target="_blank" rel="noopener">Facebook <svg class="icon" aria-hidden="true"><use href="#external"/></svg><span class="sr-only"> (opens in new tab)</span></a></div></div>
+<div class="footer__bottom"><div class="footer__legal"><p>© Layaly Carthage Foodstuff LLC</p><p>TRN 100613721800003</p></div><a class="foodwatch" href="https://ibb.co/SwWChqNW" target="_blank" rel="noopener"><img src="layaly-assets/foodwatch.webp" alt="Foodwatch" width="59" height="53" loading="lazy"><span>Foodwatch registration<small>Dubai Municipality</small><span class="sr-only"> (opens in new tab)</span></span></a></div>
+</div>
+</footer>
+<a class="sticky-wa" href="https://wa.me/971502507307" target="_blank" rel="noopener" aria-label="Chat on WhatsApp at +971 50 250 7307 (opens in new tab)"><svg class="icon" aria-hidden="true"><use href="#whatsapp"/></svg></a>
+<script src="layaly-assets/menu.js" defer></script>
 </body>
 </html>
