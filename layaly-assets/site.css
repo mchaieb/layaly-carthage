@@ -53,3 +53,9 @@ h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1;font-weight:700}h1,h2,.card h3,.steps
 .ask-answer{padding:11px 12px;margin-bottom:13px;border-left:3px solid #a67d26;background:#fffdf6;border-radius:4px 8px 8px 4px}.ask-answer p{margin-top:3px}.ask-answer a{display:inline-block;padding:7px 0 0;text-decoration:underline;font-weight:800}
 .ask-actions{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:2px 12px}.ask-whatsapp{min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:7px 10px;background:#15372b;color:#fff9e6;border-radius:8px;font-weight:800;font-size:13px}.ask-whatsapp:hover{background:#21513f}.ask-whatsapp .icon{width:17px;height:17px}.ask-email{min-height:44px;display:inline-flex;align-items:center;font-weight:800;font-size:12px;text-decoration:underline}.ask-root :focus-visible{outline:3px solid #a47715;outline-offset:2px}
 @media(max-width:410px){.ask-panel{margin:auto 12px max(12px,env(safe-area-inset-bottom));}.ask-body{padding:13px}.ask-actions{column-gap:7px}}
+/* One compact dock; direct WhatsApp remains available even without JavaScript. */
+.ask-root{position:fixed;z-index:40;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:9px}
+.ask-root .ask-launch,.ask-root .sticky-wa{position:static;margin:0;flex:none;z-index:auto}
+.ask-root .sticky-wa{width:48px;height:48px}
+.footer:has(+ .ask-root){padding-bottom:76px}
+@media(max-width:600px){.ask-root{right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));gap:7px}.ask-root .ask-launch{padding:0 12px}.footer:has(+ .ask-root){padding-bottom:66px}}

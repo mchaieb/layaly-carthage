@@ -14,7 +14,6 @@
       panel.querySelector('.ask-close').addEventListener('click', () => panel.close());
       panel.addEventListener('close', () => launcher.focus());
       choices.forEach(el => el.addEventListener('click', () => choose(el.dataset.askTopic)));
-      root.querySelector('.sticky-wa').hidden = true;
       launcher.hidden = false;
     }
   }
